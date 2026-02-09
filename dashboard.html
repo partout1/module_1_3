@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Admin Panel</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <span>📊</span> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-page="users">
+                    <span>👥</span> Users
+                </a>
+                <a href="#" class="nav-item" data-page="analytics">
+                    <span>📈</span> Analytics
+                </a>
+                <a href="#" class="nav-item" data-page="settings">
+                    <span>⚙️</span> Settings
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn-logout">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <h1>Monitoring Dashboard</h1>
+                <div class="header-actions">
+                    <button id="themeToggle" class="theme-toggle" title="Toggle Theme">🌙</button>
+                    <div class="user-info">
+                        <span id="currentUser">Admin User</span>
+                        <span class="status-indicator online"></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3>Total Users</h3>
+                        <p class="stat-value" id="totalUsers">1,234</p>
+                        <span class="stat-change positive">↑ 12% from last month</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <h3>Revenue</h3>
+                        <p class="stat-value" id="revenue">$45,678</p>
+                        <span class="stat-change positive">↑ 8% from last month</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-info">
+                        <h3>Orders</h3>
+                        <p class="stat-value" id="orders">567</p>
+                        <span class="stat-change negative">↓ 3% from last month</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-info">
+                        <h3>Satisfaction</h3>
+                        <p class="stat-value" id="satisfaction">98.5%</p>
+                        <span class="stat-change positive">↑ 2% from last month</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Status -->
+            <div class="content-grid">
+                <div class="card">
+                    <h2>System Status</h2>
+                    <div class="status-list">
+                        <div class="status-item">
+                            <span class="status-label">API Server</span>
+                            <span class="status-badge online">Online</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Database</span>
+                            <span class="status-badge online">Online</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Cache Server</span>
+                            <span class="status-badge online">Online</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">CDN</span>
+                            <span class="status-badge warning">Slow</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Email Service</span>
+                            <span class="status-badge online">Online</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Recent Activities</h2>
+                    <div class="activity-list" id="activityList">
+                        <!-- Activities will be populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Metrics -->
+            <div class="card">
+                <h2>Server Performance</h2>
+                <div class="metrics-grid">
+                    <div class="metric">
+                        <label>CPU Usage</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 45%"></div>
+                        </div>
+                        <span>45%</span>
+                    </div>
+                    <div class="metric">
+                        <label>Memory Usage</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 62%"></div>
+                        </div>
+                        <span>62%</span>
+                    </div>
+                    <div class="metric">
+                        <label>Disk Usage</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 78%"></div>
+                        </div>
+                        <span>78%</span>
+                    </div>
+                    <div class="metric">
+                        <label>Network Load</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 33%"></div>
+                        </div>
+                        <span>33%</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="theme.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
